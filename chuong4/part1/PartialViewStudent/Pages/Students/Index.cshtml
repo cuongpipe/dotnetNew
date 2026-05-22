@@ -1,0 +1,26 @@
+﻿@page
+@model ECommerce.Pages.Students.IndexModel
+@{
+    ViewData["Title"] = "Danh sách sinh viên";
+}
+
+<h2>Danh sách Sinh viên</h2>
+<ul>
+    @foreach (var student in Model.Students)
+    {
+        <li>
+            @student.FullName 
+            <a asp-page="./Index" asp-route-id="@student.StudentId">Xem chi tiết</a>
+        </li>
+    }
+</ul>
+
+@if (Model.SelectedStudent != null)
+{
+    <hr />
+    <h4>Demo cách 1: Dùng Partial Tag Helper</h4>
+    <partial name="_StudentDetail" model="Model.SelectedStudent" />
+
+    <h4 class="mt-4">Demo cách 2: Dùng HTML Helper</h4>
+    @await Html.PartialAsync("_StudentDetail", Model.SelectedStudent)
+}

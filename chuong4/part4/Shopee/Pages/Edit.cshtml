@@ -1,0 +1,39 @@
+@page "{id:int}"
+@model MyApp.Pages.EditModel
+
+<h2>Cập Nhật Sản Phẩm</h2>
+
+<form method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="EditProduct.Id" />
+
+    <div style="margin-bottom: 10px;">
+        <label>Tên sản phẩm:</label><br/>
+        <input asp-for="EditProduct.Name" />
+        <span asp-validation-for="EditProduct.Name" style="color: red;"></span>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Giá tiền:</label><br/>
+        <input type="number" asp-for="EditProduct.Price" />
+        <span asp-validation-for="EditProduct.Price" style="color: red;"></span>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Mô tả:</label><br/>
+        <textarea asp-for="EditProduct.Description"></textarea>
+    </div>
+
+    <div style="margin-bottom: 15px; border: 1px dashed #ccc; padding: 10px;">
+        <label>Hình ảnh hiện tại:</label><br/>
+        @if(!string.IsNullOrEmpty(Model.EditProduct.ImagePath))
+        {
+            <img src="@Model.EditProduct.ImagePath" width="100" height="100" style="object-fit:cover; margin-bottom:10px;"/>
+        }
+        <br/>
+        <label style="color: blue;">Chọn ảnh mới (Bỏ trống nếu muốn giữ ảnh cũ):</label><br/>
+        <input type="file" asp-for="ImageFile" accept="image/*" />
+    </div>
+
+    <button type="submit" style="background: orange; border:none; border-radius:5px; color: white; padding: 10px 20px; font-weight: bold; cursor: pointer;">Cập Nhật</button>
+    <a asp-page="Index" style="margin-left: 10px;">Hủy / Trở về</a>
+</form>

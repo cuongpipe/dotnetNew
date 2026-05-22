@@ -1,0 +1,46 @@
+﻿@page
+@model IndexModel
+
+<h2>Quản lý Sản phẩm</h2>
+<a asp-page="Create" class="btn btn-primary">Thêm sản phẩm mới</a>
+
+<form method="get" style="margin: 20px 0;">
+    <input type="text" asp-for="SearchKeyword" placeholder="Tìm tên sản phẩm..." />
+    <button type="submit">Tìm kiếm</button>
+</form>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Ảnh</th>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Hành động</th>
+    </tr>
+    @foreach (var p in Model.Products)
+    {
+        <tr>
+            <td>
+                @if(!string.IsNullOrEmpty(p.ImagePath)){
+                    <img src="@p.ImagePath" width="50" height="50" style="object-fit:cover;"/>
+                }
+            </td>
+            <td>@p.Id</td>
+            <td>@p.Name</td>
+            <td>@p.Price</td>
+            <td>
+                <form method="post" asp-page-handler="Delete" asp-route-id="@p.Id" onsubmit="return confirm('Xóa thật không?');">
+                    <button type="submit" style="color: red;">Xóa</button>
+                </form>
+            </td>
+
+            <td style="display: flex; gap: 10px;">
+                <a asp-page="Edit" asp-route-id="@p.Id" style="color: blue; text-decoration: none;">Sửa</a>
+                
+                <form method="post" asp-page-handler="Delete" asp-route-id="@p.Id" onsubmit="return confirm('Xóa thật không?');">
+                    <button type="submit" style="color: red; border: none; background: none; cursor: pointer; text-decoration: underline;">Xóa</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>

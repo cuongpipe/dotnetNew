@@ -1,0 +1,41 @@
+@page
+@model RegesterStudentRouting.Pages.RegisterModel
+@{ 
+    ViewData["Title"] = "Đăng ký sinh viên"; 
+}
+<h2>Đăng ký sinh viên</h2>
+
+
+@if (Model.IsRegistered) {
+<div class="alert alert-success">Đăng ký thành công!</div>
+} 
+
+else {
+<form method="post" enctype="multipart/form-data">
+   <label asp-for="Student.FullName"></label>
+   <input type="text" asp-for="Student.FullName" class="form-control" />
+   <span asp-validation-for="Student.FullName" class="text-danger"></span>
+   <br />
+
+   <label asp-for="Student.Email"></label>
+   <input type="email" asp-for="Student.Email" class="form-control" />
+   <span asp-validation-for="Student.Email" class="text-danger"></span>
+   <br />
+
+   <label asp-for="Student.DateOfBirth"></label>
+   <input type="date" asp-for="Student.DateOfBirth" class="form-control" />
+   <span asp-validation-for="Student.DateOfBirth" class="text-danger"></span>
+   <br />
+
+   <label asp-for="Student.Password"></label>
+   <input type="password" asp-for="Student.Password" class="form-control" />
+   <span asp-validation-for="Student.Password" class="text-danger"></span>
+   <br />
+
+   <label>Ảnh đại diện:</label>
+   <input type="file" asp-for="AvatarFile" class="form-control" />
+   <br />
+
+   <button type="submit" class="btn btn-primary">Đăng ký</button>
+</form>
+}

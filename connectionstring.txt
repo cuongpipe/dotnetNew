@@ -1,0 +1,5 @@
+  "ConnectionStrings": {
+    "ContosoUniversityContext": "Server=DESKTOP-ME6MPTN;Database=ContosoUniversity_dbfirst;Trusted_Connection=True;TrustServerCertificate=True;"
+  },
+
+

@@ -1,0 +1,22 @@
+@page "/detailpro"
+@model MyRazorAppp.Pages.Products.detailproModel
+<h1>@ViewData["Title"]</h1>
+<h1> bài 5 </h1>
+<h2>Chi tiết sản phẩm</h2>
+<i>lấy dữ liệu từ URL truyền thẳng vào tham số của hàm OnGet</i><br>
+<i>truyền id qua Query String (?id=...)</i>
+
+@if (Model.Product != null)
+{
+    <div style="margin-top: 15px;">
+        <p><strong>ID:</strong> @Model.Product.Id</p>
+        <p><strong>Tên:</strong> @Model.Product.Name</p>
+        <p><strong>Mô tả:</strong> @Model.Product.Description</p>
+        <p><strong>Giá:</strong> @Model.Product.Price$</p>
+    </div>
+}
+else
+{
+    <p style="color: red;">Sản phẩm không tồn tại hoặc chưa nhập ID.</p>
+}
+<a asp-page="List">Quay lại danh sách</a>

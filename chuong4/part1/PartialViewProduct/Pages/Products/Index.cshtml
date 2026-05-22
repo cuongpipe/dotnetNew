@@ -1,0 +1,21 @@
+﻿@page
+@model ECommerce.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+}
+
+<h2>Danh sách sản phẩm</h2>
+<ul>
+    @foreach (var item in Model.Products)
+    {
+        <li>
+            @item.Name 
+            <a asp-page="./Index" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Xem chi tiết</a>
+        </li>
+    }
+</ul>
+
+@if (Model.SelectedProduct != null)
+{
+    <partial name="_ProductItem" model="Model.SelectedProduct" />
+}

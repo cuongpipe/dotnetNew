@@ -1,0 +1,34 @@
+longpipe:
+curl -X POST https://shop.login.net.vn/apimobi/v1/get-score ^
+-H "wm-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJTZXNzaW9uS2V5IjoiQzc1QUY0RTlBMTU1ODQ2Nzk5Rjc1NzE5MDk5QUMzQjkiLCJVc2VySWQiOjg1NDY5LCJEZXZpY2VJZCI6IkNCNTc1RUU2OTA2MzNEODNGMUU5MTlBNUYzNzJENzM1IiwiRGV2aWNlSW5mbyI6IiIsImlhdCI6MTc3ODM4MzAwMjg1NiwibmJmIjoxNzc4MzgzMDAyODU2LCJleHAiOjE3NzgzODY2MDI4NTZ9.816752D3E987EA7750E7B780E8D0DE0153E472ADE2EB2501AE2474F9045A0C99" ^
+-H "wm-device: CB575EE690633D83F1E919A5F372D735" ^
+-H "wm-time: 1778383005405" ^
+-H "Content-Type: application/x-www-form-urlencoded" ^
+-H "Origin: https://shop.login.net.vn" ^
+-H "Referer: https://shop.login.net.vn/webview/reward" ^
+--data-urlencode "key=A8038429B3B363954E0EFAD9E817D07F"
+
+cuongpipe:
+curl -X POST https://shop.login.net.vn/apimobi/v1/get-score ^
+-H "wm-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJTZXNzaW9uS2V5IjoiQzc1QUY0RTlBMTU1ODQ2Nzk5Rjc1NzE5MDk5QUMzQjkiLCJVc2VySWQiOjExNzQ5LCJEZXZpY2VJZCI6IkNCNTc1RUU2OTA2MzNEODNGMUU5MTlBNUYzNzJENzM1IiwiRGV2aWNlSW5mbyI6IiIsImlhdCI6MTc3ODM4NDc4MjE2NSwibmJmIjoxNzc4Mzg0NzgyMTY1LCJleHAiOjE3NzgzODgzODIxNjV9.37625A0821482D0774E6912FE6F540CA80FBFA6045FEF6473A285A85B27A7194" ^
+-H "wm-device: CB575EE690633D83F1E919A5F372D735" ^
+-H "wm-time: 1778384802825" ^
+-H "Content-Type: application/x-www-form-urlencoded" ^
+-H "Origin: https://shop.login.net.vn" ^
+-H "Referer: https://shop.login.net.vn/webview/reward" ^
+--data-urlencode "key=2BF6F2C98A009F094A6C604FB18DA714"
+
+
+long cường:
+curl -X POST https://shop.login.net.vn/apimobi/v1/get-score ^
+-H "wm-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJTZXNzaW9uS2V5IjoiQzc1QUY0RTlBMTU1ODQ2Nzk5Rjc1NzE5MDk5QUMzQjkiLCJVc2VySWQiOjUxMDUsIkRldmljZUlkIjoiQ0I1NzVFRTY5MDYzM0Q4M0YxRTkxOUE1RjM3MkQ3MzUiLCJEZXZpY2VJbmZvIjoiIiwiaWF0IjoxNzc4Mzg1MDU4MDg1LCJuYmYiOjE3NzgzODUwNTgwODUsImV4cCI6MTc3ODM4ODY1ODA4NX0.41994D3AE16915A8C770255B08F0F83837FD677C329C8FC2C62FCAE176ADF95A" ^
+-H "wm-device: CB575EE690633D83F1E919A5F372D735" ^
+-H "wm-time: 1778385062940" ^
+-H "Content-Type: application/x-www-form-urlencoded" ^
+-H "Origin: https://shop.login.net.vn" ^
+-H "Referer: https://shop.login.net.vn/webview/reward" ^
+-H "User-Agent: Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Mobile Safari/537.36 Edg/148.0.0.0" ^
+--data-urlencode "key=E2BBEB815F3F3EFAFA8473AAC7A80694"
+
+
+

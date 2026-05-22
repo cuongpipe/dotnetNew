@@ -1,0 +1,36 @@
+@page
+@model CreateModel
+
+<h2>Thêm Sản Phẩm Mới</h2>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div style="color: green; font-weight: bold; margin-bottom:15px;">@Model.Message</div>
+}
+
+<form method="post" enctype="multipart/form-data">
+    <div style="margin-bottom: 10px;">
+        <label>Tên sản phẩm:</label><br/>
+        <input asp-for="NewProduct.Name" />
+        <span asp-validation-for="NewProduct.Name" style="color: red;"></span>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Giá tiền:</label><br/>
+        <input type="number" asp-for="NewProduct.Price" />
+        <span asp-validation-for="NewProduct.Price" style="color: red;"></span>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Mô tả:</label><br/>
+        <textarea asp-for="NewProduct.Description"></textarea>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label>Hình ảnh sản phẩm:</label><br/>
+        <input type="file" asp-for="ImageFile" accept="image/*" />
+    </div>
+
+    <button type="submit" style="background: blue; color: white; padding: 10px;">Lưu Sản Phẩm</button>
+    <a asp-page="Index" style="margin-left: 10px;">Quay về danh sách</a>
+</form>

@@ -1,0 +1,73 @@
+@page "{id:int?}"
+@model ECommerce.Pages.ProductPageModel
+
+<h1>Quản lý Sản phẩm</h1>
+
+<hr />
+<form method="get" style="margin-bottom: 20px;">
+    <input type="text" asp-for="SearchKeyword" placeholder="Nhập tên sản phẩm cần tìm..." />
+    <button type="submit">Tìm kiếm</button>
+</form>
+
+<div style="margin-bottom: 20px;">
+    <a asp-page-handler="LoadAll" style="background: green; color: white; padding: 5px 10px; text-decoration: none;">Nạp tất cả</a>
+    <a asp-page-handler="RemoveAll" style="background: red; color: white; padding: 5px 10px; text-decoration: none;">Xóa tất cả</a>
+</div>
+
+<div style="display: flex; gap: 50px;">
+    <div>
+        <h3>Danh sách</h3>
+        <ul>
+            @if(Model.Products != null && Model.Products.Count > 0)
+            {
+                @foreach (var p in Model.Products)
+                {
+                    <li>
+                        <a asp-page="./ProductPage" asp-route-id="@p.Id">@p.Name</a>
+                    </li>
+                }
+            }
+            else
+            {
+                <p>Không có sản phẩm nào!</p>
+            }
+        </ul>
+    </div>
+
+    <div>
+        <h3>Chi tiết Sản phẩm</h3>
+        @if (Model.SelectedProduct != null)
+        {
+            <div style="border: 1px solid #ccc; padding: 10px;">
+                <p><strong>Mã:</strong> @Model.SelectedProduct.Id</p>
+                <p><strong>Tên:</strong> @Model.SelectedProduct.Name</p>
+                <p><strong>Giá:</strong> @Model.SelectedProduct.Price</p>
+            </div>
+        }
+        else
+        {
+            <p>Vui lòng chọn 1 sản phẩm để xem.</p>
+        }
+    </div>
+</div>
+
+<hr />
+<h3>Tạo Sản phẩm mới</h3>
+<form method="post" asp-page-handler="Create">
+    
+
+    <div>
+        <label>Tên sản phẩm:</label>
+        <input asp-for="NewProduct.Name" required />
+        <span asp-validation-for="NewProduct.Name" style="color: red; font-size: 14px;"></span>
+    </div>
+    <div style="margin-top: 10px;">
+        <label>Giá tiền:</label>
+        <input type="number" asp-for="NewProduct.Price" required />
+        <span asp-validation-for="NewProduct.Price" style="color: red; font-size: 14px;"></span>
+    </div>
+    
+    <div style="margin-top: 10px;">
+        <button type="submit">Thêm Sản Phẩm</button>
+    </div>
+</form>

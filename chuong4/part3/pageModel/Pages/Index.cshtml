@@ -1,0 +1,10 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+<!-- Trong một file, bạn chỉ được phép khai báo từ khóa model đúng một lần duy nhất. -->
+@Model.Messager 
+
+<a href="/Login">Đăng nhập</a>
+<a href="/productpage">Trang Sản phẩm</a>

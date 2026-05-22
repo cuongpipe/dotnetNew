@@ -1,0 +1,36 @@
+@page
+@model ContactPageModel
+
+<h1 class="display-4">Trang liên hệ</h1>
+<form class="bg-light p-2 m-2" method="post">
+    <div class="mb-3">
+        <label asp-for="@Model.contact.ContactId"></label>
+        <input class="form-control" asp-for="@Model.contact.ContactId" />
+        <span class="text-danger" asp-validation-for="@Model.contact.ContactId"></span>
+
+        <label asp-for="@Model.contact.FirstName"></label>
+        <input class="form-control" asp-for="@Model.contact.FirstName" />
+        <span class="text-danger" asp-validation-for="@Model.contact.FirstName"></span>
+
+        <label asp-for="@Model.contact.LastName"></label>
+        <input class="form-control" asp-for="@Model.contact.LastName" />    
+        <span class="text-danger" asp-validation-for="@Model.contact.LastName"></span>
+
+        <label asp-for="@Model.contact.Email"></label>
+        <input class="form-control" asp-for="@Model.contact.Email" />
+        <span class="text-danger" asp-validation-for="@Model.contact.Email"></span>
+        
+    </div>
+    
+    <button class="btn btn-danger" type="submit">Gửi</button>
+</form>
+
+<div class="alert alert-danger">
+    <p>@Model.thongbao</p>
+    <ul>
+        <li>ContactId: @Model.contact.ContactId</li>
+        <li>FirstName: @Model.contact.FirstName </li>
+        <li>LastName: @Model.contact.LastName </li>
+        <li>Email: @Model.contact.Email</li>
+    </ul>
+</div>

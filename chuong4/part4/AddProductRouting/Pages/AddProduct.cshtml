@@ -1,0 +1,36 @@
+@page
+@model AddProductRouting.Pages.AddProductModel
+@{ 
+    ViewData["Title"] = "Thêm sản phẩm"; 
+}
+<h2>Thêm sản phẩm</h2>
+
+
+
+
+@if (Model.IsRegistered) {
+<div class="alert alert-success">Thêm sản phẩm thành công!</div>
+} 
+
+else {
+<form method="post" enctype="multipart/form-data">
+   <label asp-for="Product.NameProduct"></label>
+   <input type="text" asp-for="Product.NameProduct" class="form-control" />
+   <span asp-validation-for="Product.NameProduct" class="text-danger"></span>
+   <br />
+
+   <label asp-for="Product.Price"></label>
+   <input type="number" asp-for="Product.Price" class="form-control" />
+   <span asp-validation-for="Product.Price" class="text-danger"></span>
+   <br />
+
+   <label>Ảnh sản phẩm:</label>
+   <input type="file" asp-for="ImagePath" class="form-control" />
+   <br />
+
+   <button type="submit" class="btn btn-primary">Thêm sản phẩm</button>
+</form>
+
+
+
+}
